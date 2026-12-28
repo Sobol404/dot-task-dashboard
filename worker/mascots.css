@@ -1,0 +1,68 @@
+/* Task-dashboard art: 2.5D rooms + original articulated SVG mascots. 
+   Root can inject an optional raster room atlas. All fallback scenery remains self-contained. */
+.hq-mascot{display:block;width:100%;height:100%;max-width:100%;overflow:visible;isolation:isolate;pointer-events:none;background-image:url('data:image/webp;base64,__HQ_ROOM_BG__');background-size:200% 200%;background-repeat:no-repeat;background-position:0 0}
+.hq-mascot[data-room="1"]{background-position:100% 0}
+.hq-mascot[data-room="2"]{background-position:0 100%}
+.hq-mascot[data-room="3"]{background-position:100% 100%}
+.hq-mascot .mq-room-fallback{opacity:var(--mq-room-fallback-opacity,1);opacity:__HQ_ROOM_FALLBACK_OPACITY__}
+.room-art>.hq-mascot{position:absolute;inset:0;z-index:1}
+.hq-avatar{display:block;width:100%;height:100%;max-width:100%;overflow:hidden;border-radius:50%;flex-shrink:0}
+.hq-mascot .mq-head,.hq-mascot .mq-torso,.hq-mascot .mq-arm,.hq-mascot .mq-limbs,.hq-mascot .mq-eyes,.hq-mascot .mq-hand,.hq-mascot .mq-zzz,.hq-mascot .mq-thought,.hq-mascot .mq-search,.hq-mascot .mq-pencil,.hq-mascot .mq-playhead{transform-box:fill-box}
+.hq-mascot .mq-head{transform-origin:50% 65%}
+.hq-mascot .mq-torso{transform-origin:50% 90%}
+.hq-mascot .mq-arm{transform-origin:45% 7%}
+.hq-mascot .mq-eyes{transform-origin:50% 50%}
+.hq-mascot .mq-hand{transform-origin:50% 12%}
+.hq-mascot .mq-zzz,.hq-mascot .mq-thought,.hq-mascot .mq-search{visibility:hidden}
+.hq-mascot.mq-work .mq-eyes{animation:mq-blink 4.8s ease-in-out infinite}
+.hq-mascot.mq-work .mq-torso{animation:mq-breathe 4s ease-in-out infinite}
+.hq-mascot.mq-work .mq-arm-left{animation:mq-type-left .9s ease-in-out infinite}
+.hq-mascot.mq-work .mq-arm-right{animation:mq-type-right .85s .18s ease-in-out infinite}
+.hq-mascot.mq-work .mq-head{animation:mq-nod 3.2s ease-in-out infinite}
+.hq-mascot.mq-work.mq-action-think .mq-arm-left{animation:none;transform:rotate(-15deg)}
+.hq-mascot.mq-work.mq-action-think .mq-arm-right{animation:mq-think 4s ease-in-out infinite}
+.hq-mascot.mq-work.mq-action-think .mq-head{animation:mq-ponder 4s ease-in-out infinite}
+.hq-mascot.mq-work.mq-action-think .mq-thought{visibility:visible;animation:mq-thought 4s ease-in-out infinite}
+.hq-mascot.mq-work.mq-action-search .mq-head{animation:mq-look 2.4s ease-in-out infinite}
+.hq-mascot.mq-work.mq-action-search .mq-arm-right{animation:mq-scan 2.4s ease-in-out infinite}
+.hq-mascot.mq-work.mq-action-search .mq-search{visibility:visible;animation:mq-thought 2.4s ease-in-out infinite}
+.hq-mascot.mq-work.mq-action-design .mq-arm-left,.hq-mascot.mq-work.mq-action-market .mq-arm-left{animation:mq-design 2.2s ease-in-out infinite}
+.hq-mascot.mq-work.mq-action-design .mq-arm-right,.hq-mascot.mq-work.mq-action-market .mq-arm-right{animation:mq-tap 1.8s .22s ease-in-out infinite}
+.hq-mascot.mq-work.mq-action-test .mq-arm-right{animation:mq-test 1.4s ease-in-out infinite}
+.hq-mascot.mq-work.mq-action-test .mq-arm-left{animation:mq-tap 2.4s .35s ease-in-out infinite}
+.hq-mascot.mq-work.mq-action-write .mq-arm-right{animation:mq-write 1.7s ease-in-out infinite}
+.hq-mascot.mq-work.mq-action-write .mq-pencil{animation:mq-pencil 1.7s ease-in-out infinite}
+.hq-mascot.mq-work.mq-action-analyze .mq-arm-right{animation:mq-scan 2.6s ease-in-out infinite}
+.hq-mascot.mq-work.mq-action-analyze .mq-playhead{animation:mq-playhead 2.6s ease-in-out infinite}
+.hq-mascot.mq-idle .mq-head{animation:mq-doze 4.4s ease-in-out infinite}
+.hq-mascot.mq-idle .mq-eyes{transform:scaleY(.14)}
+.hq-mascot.mq-idle .mq-torso{animation:mq-breathe 4.4s ease-in-out infinite}
+.hq-mascot.mq-idle .mq-arm-left{transform:rotate(-20deg)}
+.hq-mascot.mq-idle .mq-arm-right{transform:rotate(18deg)}
+.hq-mascot.mq-idle .mq-zzz{visibility:visible;animation:mq-zzz 4.1s ease-in-out infinite}
+.hq-mascot.mq-done .mq-head{transform:rotate(3deg)}
+.hq-mascot.mq-done .mq-arm-left{transform:rotate(-12deg)}
+.hq-mascot.mq-done .mq-arm-right{transform:rotate(12deg)}
+.hq-mascot.mq-wait,.hq-mascot.mq-pause{filter:saturate(.83)}
+.hq-mascot.mq-unknown{filter:saturate(.62);opacity:.84}
+.hq-mascot.mq-wait .mq-arm-right,.hq-mascot.mq-pause .mq-arm-right,.hq-mascot.mq-unknown .mq-arm-right{transform:rotate(13deg)}
+.hq-mascot.mq-wait .mq-arm-left,.hq-mascot.mq-pause .mq-arm-left,.hq-mascot.mq-unknown .mq-arm-left{transform:rotate(-13deg)}
+@keyframes mq-blink{0%,44%,49%,100%{transform:scaleY(1)}46%,47%{transform:scaleY(.08)}}
+@keyframes mq-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px) scaleY(1.025)}}
+@keyframes mq-nod{0%,100%{transform:rotate(-1deg)}44%{transform:rotate(3deg) translateY(1px)}68%{transform:rotate(-2deg)}}
+@keyframes mq-type-left{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(11deg) translateY(2px)}}
+@keyframes mq-type-right{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-11deg) translateY(2px)}}
+@keyframes mq-think{0%,100%{transform:rotate(8deg)}38%,65%{transform:rotate(125deg) translate(-2px,-4px)}}
+@keyframes mq-ponder{0%,100%{transform:rotate(-4deg)}40%,65%{transform:rotate(12deg) translateY(-1px)}}
+@keyframes mq-thought{0%,100%{opacity:.05;transform:translateY(1px) scale(.9)}35%,75%{opacity:1;transform:translateY(-2px) scale(1)}}
+@keyframes mq-look{0%,100%{transform:rotate(-7deg) translateX(-2px)}50%{transform:rotate(8deg) translateX(2px)}}
+@keyframes mq-scan{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-65deg) translate(5px,1px)}}
+@keyframes mq-design{0%,100%{transform:rotate(4deg)}45%,60%{transform:rotate(-52deg) translate(-4px,-1px)}}
+@keyframes mq-tap{0%,100%{transform:rotate(0deg)}20%,65%{transform:rotate(20deg)}33%,80%{transform:rotate(-14deg)}}
+@keyframes mq-test{0%,100%{transform:rotate(10deg)}48%{transform:rotate(-37deg) translate(6px,0)}}
+@keyframes mq-write{0%,100%{transform:rotate(-9deg)}33%{transform:rotate(11deg)}66%{transform:rotate(-17deg)}}
+@keyframes mq-pencil{0%,100%{transform:translateX(-1px) rotate(0deg)}50%{transform:translateX(4px) rotate(-4deg)}}
+@keyframes mq-playhead{0%,100%{transform:translateX(-12px)}50%{transform:translateX(1px)}}
+@keyframes mq-doze{0%,100%{transform:rotate(10deg) translateY(2px)}55%{transform:rotate(14deg) translateY(3px)}}
+@keyframes mq-zzz{0%{opacity:0;transform:translateY(5px) scale(.8)}24%,72%{opacity:.85}100%{opacity:0;transform:translateY(-7px) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.hq-mascot *{animation:none!important;transition:none!important}}

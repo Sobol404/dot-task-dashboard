@@ -1,0 +1,31 @@
+/* Appearance variables. The original forest palette is the default; the slate
+   theme keeps office artwork intact and changes the accessible UI surfaces. */
+:root{--theme-canvas:#eee8db;--theme-panel:#fffdf6;--theme-panel-end:#f5efe2;--theme-edge:#d7ccb9;--theme-shadow:#d8cdbb;--theme-nav:#263c32;--theme-nav-end:#1c2d28;--theme-highlight:#23664d}
+:root[data-theme="slate"]{--bg:#e4edf4;--surface:#f0f6fb;--card:#fbfdff;--elevated:#dfe8f0;--border:#627c953f;--text:#20344a;--secondary:#425a70;--muted:#506579;--accent:#275b8a;--accent-dim:#d9e7f4;--theme-canvas:#dfe8f1;--theme-panel:#f8fbff;--theme-panel-end:#e5eef6;--theme-edge:#b5c9db;--theme-shadow:#c1d1df;--theme-nav:#273f59;--theme-nav-end:#172b42;--theme-highlight:#275b8a;--queue:#95a8b9;--working:#3c7dad;--attention:#b16c22;--done:#34775d;--blocked:#b74838}
+[data-theme="slate"],[data-theme="slate"] body{background:radial-gradient(ellipse at 20% 0,#fff 0,transparent 52%),var(--theme-canvas)}
+[data-theme="slate"] .side{background:linear-gradient(165deg,var(--theme-nav),var(--theme-nav-end));border-color:var(--theme-edge)}
+[data-theme="slate"] .side .nav button[aria-current=page]{background:linear-gradient(#496982,#314b66);border-color:#8199ad}
+[data-theme="slate"] .kicker,[data-theme="slate"] .link-button,[data-theme="slate"] .room-now,[data-theme="slate"] .task-meta .agent-name{color:var(--accent)}
+[data-theme="slate"] .panel,[data-theme="slate"] .metric,[data-theme="slate"] .task-card,[data-theme="slate"] .project-card,[data-theme="slate"] .schedule-card,[data-theme="slate"] .history-card,[data-theme="slate"] .kanban-col,[data-theme="slate"] .next,[data-theme="slate"] .desk{background:linear-gradient(165deg,var(--theme-panel),var(--theme-panel-end));border-color:var(--theme-edge);box-shadow:0 2px 0 var(--theme-shadow),0 6px 16px #23385115}
+[data-theme="slate"] .button:not(.primary),[data-theme="slate"] .icon-button,[data-theme="slate"] .summary-toggle{background:linear-gradient(#fff,var(--theme-panel-end));border-color:var(--theme-edge);color:var(--text);box-shadow:0 2px var(--theme-shadow)}
+[data-theme="slate"] .primary{background:linear-gradient(#4b7fa9,#275b8a);border-color:#244c73;color:#fff;text-shadow:none;box-shadow:0 3px #203e59,0 4px 9px #172b422a}
+[data-theme="slate"] .floor{background:linear-gradient(#40566c,#2a3c50);border-color:#6e879e}
+[data-theme="slate"] .room-role,[data-theme="slate"] .office-legend,[data-theme="slate"] .office-panel .subline{color:var(--muted)}
+[data-theme="slate"] .room-ring{background:conic-gradient(#4184b8 calc(var(--pct)*1%),#becfdd 0)}
+[data-theme="slate"] .room-ring::before{background:var(--card)}
+[data-theme="slate"] .room-ring.none{background:#c5d5e1}
+[data-theme="slate"] .room-ring span{color:var(--text)}
+[data-theme="slate"] .input,[data-theme="slate"] .select,[data-theme="slate"] .textarea,[data-theme="slate"] .fact,[data-theme="slate"] .agent-card,[data-theme="slate"] .summary-details button,[data-theme="slate"] .filterbox,[data-theme="slate"] .detail-meta,[data-theme="slate"] .step-inspector,[data-theme="slate"] .graph-wrap,[data-theme="slate"] .schedule-facts div,[data-theme="slate"] .task-tabs button,[data-theme="slate"] .exact-chip{background:var(--surface);border-color:var(--theme-edge);color:var(--text)}
+[data-theme="slate"] .modal-header,[data-theme="slate"] .result-box{background:var(--card)}
+[data-theme="slate"] .graph-row .node{background:var(--card);border-color:var(--theme-edge)}
+[data-theme="slate"] .graph-row .node.done{background:#dcece3;border-color:#83af99}
+[data-theme="slate"] .graph-row .node.blocked{background:#f9e5e1;border-color:#c7867c}
+[data-theme="slate"] .task-tabs button[aria-pressed=true],[data-theme="slate"] .task-tabs button[aria-selected=true]{background:#c5dcee;color:#234866;border-color:#7299bd}
+[data-theme="slate"] .calendar-icon,[data-theme="slate"] .schedule-icon,[data-theme="slate"] .history-icon{background:#d8e6f1;color:#275b8a;border-color:#aac4dc}
+[data-theme="slate"] .project-card.attention{border-color:#d5a34f}
+[data-theme="slate"] .project-card.critical{border-color:#c17161}
+.preference-caption{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.character-prefs{min-width:0;margin:0;border:1px solid var(--border);border-radius:12px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.character-prefs legend{font-size:12px;font-weight:650;color:var(--secondary)}
+.character-prefs .select,.character-prefs .input{width:100%;min-width:0;font-size:16px}
+@media(max-width:420px){.top-actions{flex-wrap:wrap;justify-content:flex-end}.character-prefs{grid-template-columns:1fr}.top h1{max-width:145px}}

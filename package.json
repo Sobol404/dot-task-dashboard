@@ -1,0 +1,16 @@
+{
+  "name": "dot-task-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "dev": "node tests/preview-dev.mjs",
+    "test": "node --test tests/acceptance.mjs tests/queue-v3.mjs tests/release.mjs"
+  },
+  "version": "3.1.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "MIT"
+}
