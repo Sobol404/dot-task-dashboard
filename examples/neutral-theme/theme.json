@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "neutral-studio",
+  "name": "Neutral Studio",
+  "palette": {
+    "bg": "#171e29",
+    "surface": "#252e3a",
+    "card": "#303d4d",
+    "elevated": "#3c4c5c",
+    "border": "#65768a",
+    "text": "#f4f8fa",
+    "secondary": "#d5e0e7",
+    "muted": "#c0ced8",
+    "accent": "#a3e3c4",
+    "accent-dim": "#38534b",
+    "green": "#a3e3c4",
+    "yellow": "#ffd184",
+    "orange": "#ff9f78",
+    "blue": "#93c5ed",
+    "gray": "#c1cdd4",
+    "queue": "#a3b4c1",
+    "working": "#8cbcf0",
+    "attention": "#ffd184",
+    "done": "#a3e3c4",
+    "blocked": "#ff9f9f"
+  },
+  "characters": [
+    {
+      "id": "pilot",
+      "name": "Pilot",
+      "agents": [
+        "orchestrator"
+      ],
+      "effect": "navigation"
+    },
+    {
+      "id": "helper",
+      "name": "Helper",
+      "agents": [
+        "hq-architecture",
+        "hq-interface",
+        "hq-testing",
+        "hq-marketing",
+        "hq-copy",
+        "hq-analysis"
+      ],
+      "effect": "gear"
+    }
+  ]
+}

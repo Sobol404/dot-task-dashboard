@@ -15,3 +15,5 @@ Browser acceptance checklist (when managed Sites preview is available):
 
 
 For detailed V3.1 visual acceptance see [v3-browser.md](v3-browser.md).
+
+V5 adds `freshness-v5.mjs` for distinct snapshot/active observation freshness and `theme-v4.mjs` for original sample pack import, rejection of invalid themes, serving asset bytes and role identity. Run `npm run build && npm run validate && npm test` on a clean checkout.

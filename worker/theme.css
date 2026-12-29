@@ -1,0 +1,46 @@
+/* Generic raster-theme layout. Palette tokens are supplied by the imported manifest. */
+.theme-picker{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 12px;color:var(--muted);font-size:13px;font-weight:650}
+.theme-picker .select{width:auto;min-height:36px;max-width:100%;font-size:14px}
+html[data-art-theme="raster"],html[data-art-theme="raster"] body{background:var(--bg);color:var(--text)}
+html[data-art-theme="raster"] .side{background:linear-gradient(150deg,var(--elevated),var(--surface));color:var(--text);border-color:var(--border)}
+html[data-art-theme="raster"] .side .nav button,html[data-art-theme="raster"] .brand-sub,html[data-art-theme="raster"] .side-foot{color:var(--secondary)}
+html[data-art-theme="raster"] .side .nav button[aria-current=page]{background:var(--accent-dim);color:var(--text);border-color:var(--accent)}
+html[data-art-theme="raster"] :is(.panel,.task-card,.project-card,.schedule-card,.history-card,.metric,.kanban-col,.next,.agent-card,.detail-meta,.modal-header,.result-box,.graph-wrap,.filterbox,.summary-toggle,.input,.select,.button:not(.primary),.icon-button,.task-tabs button,.fact){background:var(--card);color:var(--text);border-color:var(--border);box-shadow:none}
+html[data-art-theme="raster"] .primary{background:var(--accent);color:var(--bg);border-color:var(--accent);box-shadow:none}
+html[data-art-theme="raster"] :is(.link-button,.kicker,.room-now){color:var(--accent)}
+html[data-art-theme="raster"] :is(.task-tabs button[aria-selected=true],.task-tabs button[aria-pressed=true]){background:var(--accent-dim);border-color:var(--accent);color:var(--text)}
+.theme-office .office-window{padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+.theme-floor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.theme-floor[hidden]{display:none}
+.theme-desk{min-width:0;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text)}
+.theme-scene{position:relative;overflow:hidden;background:var(--elevated);aspect-ratio:10/7}
+.theme-pose{display:block;width:100%;height:100%;object-fit:contain}
+.theme-scene .room-status{position:absolute;top:8px;left:8px}
+.theme-scene .room-ring{position:absolute;right:8px;bottom:8px;z-index:2}
+.theme-copy{display:grid;gap:5px;padding:10px;min-width:0}
+.theme-name{font-size:15px;font-weight:750;overflow-wrap:anywhere}
+.theme-role,.theme-role-row small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.theme-role-row{border-top:1px solid var(--border);padding-top:6px;display:grid;gap:3px}
+.theme-task{display:block;border:0;padding:0;background:transparent;text-align:left;font:inherit;color:var(--text);overflow-wrap:anywhere;min-width:0}
+button.theme-task{color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.theme-more{display:flex;justify-content:center;padding:9px}
+.theme-avatar{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.theme-fx{position:absolute;inset:0;pointer-events:none;color:var(--accent)}
+.theme-fx .fx-main{position:absolute;top:13px;right:14px;font-size:23px;font-weight:750;display:flex;gap:4px}
+.theme-fx .fx-main i:empty{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.theme-fx .fx-spark{position:absolute;bottom:12px;left:14px;display:flex;gap:5px;font-size:15px}
+.theme-fx[data-pose=work] .fx-main,.theme-fx[data-pose=think] .fx-main,.theme-fx[data-pose=search] .fx-main,.theme-fx[data-pose=verify] .fx-main{animation:theme-pulse 1.6s ease-in-out infinite alternate}
+@keyframes theme-pulse{from{opacity:.4;transform:translateY(0)}to{opacity:1;transform:translateY(-3px)}}
+@media(max-width:700px){.theme-picker .select{font-size:16px}.theme-floor{gap:6px}.theme-copy{padding:8px}.theme-name{font-size:13px}.theme-role,.theme-role-row small{font-size:11px}.theme-scene .room-status{left:4px;top:4px}.theme-scene .room-status .badge{font-size:10px}.theme-office .office-window{padding:6px}}
+@media(prefers-reduced-motion:reduce){.theme-fx .fx-main{animation:none!important}}
+/* Keep legacy fixed-color text legible against custom palettes. */
+html[data-art-theme="raster"] :is(.office-panel .subline,.office-legend,.room-step-count){color:var(--muted)}
+html[data-art-theme="raster"] .summary-head .done-rate{color:var(--done)}
+html[data-art-theme="raster"] .task-meta .agent-name{color:var(--accent)}
+html[data-art-theme="raster"] .s-blocked{color:var(--blocked)}
+html[data-art-theme="raster"] :is(.s-review,.s-needs_input){color:var(--attention)}
+html[data-art-theme="raster"] .s-done{color:var(--done)}
+html[data-art-theme="raster"] .s-working{color:var(--working)}
+html[data-art-theme="raster"] .theme-scene .room-status .badge{background:var(--card);border-color:var(--border);box-shadow:none}
+html[data-art-theme="raster"] .theme-scene .room-status .s-queued{color:var(--queue)}
+html[data-art-theme="raster"] .theme-scene .room-status .s-unknown{color:var(--muted)}

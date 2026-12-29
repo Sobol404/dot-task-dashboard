@@ -14,7 +14,7 @@ function readPreferences(){try{return normalizePreferences(JSON.parse(localStora
 let officePrefs=readPreferences();
 let OFFICE_ROLES=[];
 function applyPreferences(){
- document.documentElement.dataset.theme=officePrefs.theme;
+ if(!document.documentElement.dataset.artTheme)document.documentElement.dataset.theme=officePrefs.theme;
  OFFICE_ROLES=DEFAULT_OFFICE_ROLES.map((r,i)=>({...r,name:officePrefs.characters[i]?.name||r.name}));
 }
 applyPreferences();

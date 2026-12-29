@@ -31,7 +31,7 @@ test('themes and configurable characters normalize and apply only local display 
 test('bundled frontend parses and all new modules are composed',async()=>{
  const {default:worker}=await import('../dist/server/index.js');
  const html=await (await worker.fetch(new Request('http://localhost/'),{},{})).text();
- assert.doesNotMatch(html,/__MASCOTS_|__PREFERENCES_|__HQ_ROOM_BG__/);
+ assert.doesNotMatch(html,/__MASCOTS_|__PREFERENCES_|__HQ_ROOM_BG__|__THEME_RUNTIME__|__THEMES_JSON__|__THEME_CSS__/);
  assert.match(html,/data-act="settings"/);
  assert.match(html,/function normalizePreferences/);
  const source=html.match(/<script>([\s\S]+)<\/script>/)?.[1];

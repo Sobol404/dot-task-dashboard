@@ -6,9 +6,10 @@
     "build": "bash scripts/build.sh",
     "validate": "node scripts/validate-artifact.mjs",
     "dev": "node tests/preview-dev.mjs",
-    "test": "node --test tests/acceptance.mjs tests/queue-v3.mjs tests/release.mjs"
+    "test": "node --test tests/acceptance.mjs tests/queue-v3.mjs tests/release.mjs tests/freshness-v5.mjs tests/theme-v4.mjs",
+    "theme:import": "node scripts/theme-import.mjs"
   },
-  "version": "3.1.0",
+  "version": "5.0.0",
   "engines": {
     "node": ">=22.13"
   },

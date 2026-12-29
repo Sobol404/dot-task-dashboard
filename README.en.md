@@ -2,15 +2,15 @@
 
 # Dot Task Dashboard
 
-**AI agent task dashboard with an animated team office.** A reusable V3.1 template displaying reported, confirmed progress instead of simulated work. Designed for desktop and mobile browsers.
+**AI agent task dashboard with an animated team office.** A reusable V5.0 template displaying reported, confirmed progress instead of simulated work. Designed for desktop and mobile browsers.
 
 ## Features
 
-- Command center: seven customizable characters, animations linked to observed agent states, compact task summary, and actual progress based on completed steps.
+- Command center: seven stable roles and customizable characters, animations linked to observed agent states, compact task summary, and actual progress based on completed steps.
 - Tasks: list and Kanban, search and filters, four priority levels, a dependency graph, review and rework.
 - Projects: counts by state, completion percentage, attention indicators, assignees.
 - Schedule: observed automation details and links to the configured source. History: audit events with resolved actors.
-- Appearance: original forest and slate-blue themes; customize character names and appearances in Settings. These preferences remain local to the browser.
+- Appearance: original forest and slate-blue styles, local vector character settings, and custom WebP theme packs with a palette and eight poses. A character can represent multiple roles without altering data or assignees.
 - API and MCP: read and synchronize confirmed records, create tasks, atomically claim the next eligible user task, and report outcomes. Owner-scoped isolation.
 
 ## Run locally
@@ -25,6 +25,24 @@ npm run dev
 ```
 
 Open `http://127.0.0.1:3000`. For a different port use `npm run dev -- --port 3001`. The in-memory demo contains **synthetic fixtures** and resets on restart. This is not an internet-facing production server: its identity is simulated, and it binds only to loopback. Do not expose the preview through tunnels.
+
+## Bring your own theme and characters
+
+The classic theme is always available. Import the original neutral sample:
+
+```sh
+npm run theme:import -- ./examples/neutral-theme
+npm run build
+npm run dev
+```
+
+Select **Neutral Studio** in the theme picker. For a custom pack, copy `examples/neutral-theme` into a new folder, edit `theme.json`, and replace the images. Then run `npm run theme:import -- ./my-theme` with your folder path.
+
+- `theme.json` defines `schema_version: 1`, a unique ASCII slug `id`, `name`, all `palette` tokens as `#RRGGBB`, and 1–7 `characters`. Reserved IDs: `classic`, `forest`, `slate`.
+- Each character has `id`, `name`, `agents`, and `effect` (one of `navigation`, `gear`, `science`, `check`, `dots`, `scan`). Each stable role must be represented exactly once: `orchestrator`, `hq-architecture`, `hq-interface`, `hq-testing`, `hq-marketing`, `hq-copy`, `hq-analysis`. Multiple roles can share a character.
+- In `assets/<character-id>/`, provide eight WebP files: `idle.webp`, `think.webp`, `search.webp`, `work.webp`, `verify.webp`, `done.webp`, `neutral.webp`, `avatar.webp`. Recommended scene size is 640×448, with a square avatar. Limits: 512,000 bytes per file, 3 MB per pack, 4.5 MB combined installed theme images.
+- The importer validates the schema, palette, roles, and files; it refuses to overwrite an existing theme. It installs into `worker/themes/<id>/`. Rebuild and, for a connected Site, deploy through the supported workflow.
+- Themes change presentation and character labels only. Tasks, stable IDs, actual roles, step results, audit history and permissions are unchanged. Use your own or appropriately licensed artwork. Do not include personal data or third-party characters without permission.
 
 ## Deploy with ChatGPT Sites
 
@@ -50,12 +68,15 @@ Typical flow:
 4. The executor performs the real work under normal approval policies; report verified steps and results using `update_task`. Handle interrupted execution deliberately rather than automatically repeating an action.
 5. Never synchronize private transcripts, credentials, sensitive content, or data belonging to other users.
 
+**Updates:** the open visible page polls the database every 30 seconds while no dialog is open. Active observations older than 15 minutes are not animated as current work, but confirmed waiting, review and completion states persist with the age of the last observation. Overall snapshot freshness is tracked separately. Database polling itself does not call an LLM or consume model tokens.
+
 **Limitations:** the dashboard cannot see internal assistant sessions, tokens or telemetry, and is not an AI execution engine. It is not real-time telemetry; displayed states reflect the last reported observation. Creating a queue entry does not automatically run an agent. Real autonomous execution needs accessible MCP tools, a separately configured trusted executor or schedule, appropriate permission and verification. No LLM API or subscription quota is included. Demo data must never be seeded in production. Do not commit real user data, secrets, private links, personal profiles, project IDs, or audit history.
 
 ## Structure
 
 - `worker/ui.html`: interface and task management.
 - `worker/mascots.js`, `worker/mascots.css`, `worker/assets/rooms.webp`: original vector characters and room artwork.
+- `worker/theme-runtime.js`, `worker/theme.css`, `scripts/theme-import.mjs`: WebP theme presentation and importing.
 - `worker/preferences.*`: theme and local personalization.
 - `worker/api.mjs`, `worker/index.js`: Worker, browser API and MCP.
 - `drizzle/`: D1 migrations; `scripts/`: build tools; `tests/`: offline tests.
